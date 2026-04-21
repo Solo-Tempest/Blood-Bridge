@@ -1,0 +1,12 @@
+import { Navigate } from 'react-router-dom'
+import { useAuth } from '../auth/AuthContext'
+
+export default function RoleRoute({ role, children }) {
+  const { user } = useAuth()
+
+  if (!user || user.role !== role) {
+    return <Navigate to="/login" replace />
+  }
+
+  return children
+}
